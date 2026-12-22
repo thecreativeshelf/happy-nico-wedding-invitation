@@ -2168,6 +2168,13 @@ a{
   max-width:470px;
   margin:0 auto;
 }
+/* Centre the third flower girl beneath the first two names. */
+.flower-girls-grid p:last-child{
+  grid-column:1 / -1;
+  justify-self:center;
+  width:100%;
+  text-align:center;
+}
 .entourage-grid p{
   margin:0;
   padding:5px 0;
@@ -4524,7 +4531,7 @@ body:not(.locked) .reveal{
         </div>
       </div>
       <h4 class="entourage-subtitle">Groomsmen</h4>
-      <div class="entourage-grid entourage-names no-name-rules">
+      <div class="entourage-grid entourage-names no-name-rules flower-girls-grid">
         <p>Aldrian Joshua Olario</p>
         <p>Reginald Arliss Deguilmo</p>
         <p>Ronnan Kenneth Deguilmo</p>
