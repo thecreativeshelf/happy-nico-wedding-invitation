@@ -4896,6 +4896,78 @@ body:not(.locked) .reveal{
 }
 
 
+
+
+/* =========================================================
+   FINAL ENVELOPE MOTION — keep the approved closed design
+   unchanged, then slide down before opening and revealing.
+========================================================= */
+.envelope-scene{
+  transition:transform .76s cubic-bezier(.22,.72,.22,1) !important;
+}
+
+/* The wax seal is centred on the envelope, not on the lower flap. */
+.envelope-seal{
+  left:50% !important;
+  top:50% !important;
+  transform:translate(-50%,-50%) !important;
+  opacity:1 !important;
+  visibility:visible !important;
+  transition:opacity .28s ease, transform .28s ease !important;
+}
+
+/* First movement: move the complete closed envelope down. */
+.envelope-scene.slide-down{
+  transform:translateY(11svh) !important;
+}
+
+/* Second movement: open the flap only after the envelope settles. */
+.envelope-scene.flap-open .envelope-flap{
+  transform:rotateX(180deg) !important;
+  transform-origin:top center !important;
+  z-index:2 !important;
+}
+.envelope-scene.flap-open .envelope-seal{
+  opacity:0 !important;
+  visibility:hidden !important;
+  transform:translate(-50%,-50%) scale(.78) !important;
+}
+
+/* Third movement: raise the letter after the flap has opened. */
+.envelope-card-preview{
+  opacity:0 !important;
+  visibility:hidden !important;
+  transform:translateY(12%) !important;
+  transition:
+    transform 1.12s cubic-bezier(.2,.75,.2,1),
+    opacity .34s ease,
+    visibility 0s linear 1.12s !important;
+}
+.envelope-scene.letter-revealed .envelope-card-preview{
+  opacity:1 !important;
+  visibility:visible !important;
+  transform:translateY(-70%) !important;
+  transition:
+    transform 1.12s cubic-bezier(.2,.75,.2,1),
+    opacity .34s ease,
+    visibility 0s !important;
+}
+
+@media(max-width:600px){
+  .envelope-scene.slide-down{
+    transform:translateY(8svh) !important;
+  }
+  .envelope-scene.letter-revealed .envelope-card-preview{
+    transform:translateY(-64%) !important;
+  }
+}
+
+@media(max-height:700px){
+  .envelope-scene.letter-revealed .envelope-card-preview{
+    transform:translateY(-68%) !important;
+  }
+}
+
 </style>
 
 <!-- Entourage invitation: photo-led opening page, live countdown, no curtain or scratch intro. -->
@@ -5516,7 +5588,10 @@ body:not(.locked) .reveal{
 <script>
 
 /* =========================================================
-   ENVELOPE OPENING INTERACTION
+   ENVELOPE OPENING INTERACTION — staged sequence
+   1. Envelope slides down
+   2. Flap opens
+   3. Invitation letter rises into view
 ========================================================= */
 (function(){
   const stage = document.getElementById("envelopeIntro");
@@ -5524,9 +5599,18 @@ body:not(.locked) .reveal{
   if(!stage || !envelope) return;
   envelope.addEventListener("click", function(){
     if(stage.classList.contains("is-open")) return;
-    envelope.classList.add("is-open");
     stage.classList.add("is-open");
-    envelope.setAttribute("aria-label", "Invitation opened. Scroll down to discover the wedding details.");
+    envelope.classList.add("slide-down");
+    envelope.setAttribute("aria-label", "Opening the wedding invitation.");
+
+    window.setTimeout(function(){
+      envelope.classList.add("flap-open");
+    }, 760);
+
+    window.setTimeout(function(){
+      envelope.classList.add("letter-revealed");
+      envelope.setAttribute("aria-label", "Invitation opened. Scroll down to discover the wedding details.");
+    }, 1420);
   });
 })();
 
