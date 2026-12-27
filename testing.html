@@ -5106,6 +5106,65 @@ body:not(.locked) .reveal{
   }
 }
 
+
+
+/* MOBILE ENVELOPE REFINEMENT
+   A flatter envelope and a shorter letter, while keeping the full
+   heading, names, date and venue details visible. */
+@media (max-width: 600px) {
+  .envelope-scene {
+    width: 88vw !important;
+    height: 64vw !important;
+    min-height: 220px !important;
+    max-height: 34svh !important;
+  }
+
+  .envelope-card-preview {
+    height: 58svh !important;
+    padding: 8px 12px 12px !important;
+    justify-content: center !important;
+  }
+
+  .preview-wedding-heading {
+    margin-top: 0 !important;
+    margin-bottom: 7px !important;
+    font-size: clamp(32px, 8.5vw, 43px) !important;
+    line-height: 1.05 !important;
+  }
+
+  .preview-couple-photo {
+    width: 100% !important;
+    max-height: 24svh !important;
+    aspect-ratio: 1.8 / 1 !important;
+    object-fit: cover !important;
+    margin-bottom: 8px !important;
+  }
+
+  .preview-couple-names {
+    font-size: clamp(35px, 9.5vw, 46px) !important;
+    margin-bottom: 6px !important;
+    gap: 8px !important;
+  }
+
+  .preview-date-row {
+    margin-bottom: 7px !important;
+    font-size: 16px !important;
+  }
+
+  .preview-date-row strong {
+    font-size: 18px !important;
+  }
+
+  .preview-location {
+    font-size: 10.5px !important;
+    line-height: 1.28 !important;
+  }
+
+  .envelope-scene.is-open .envelope-card-preview {
+    transform: translateY(calc(-72% - 10svh)) !important;
+  }
+}
+
 </style>
 
 <!-- Entourage invitation: photo-led opening page, live countdown, no curtain or scratch intro. -->
