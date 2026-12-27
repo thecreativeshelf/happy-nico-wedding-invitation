@@ -4635,6 +4635,267 @@ body:not(.locked) .reveal{
   .envelope-scene.is-open .envelope-card-preview{transform:translateY(-78%) !important;}
 }
 
+
+
+/* =========================================================
+   FINAL ENVELOPE MATCH — preserve the approved desktop design
+   and scale the same proportions cleanly for mobile.
+   Only the envelope intro is adjusted below.
+========================================================= */
+
+.envelope-intro{
+  padding:0 !important;
+  justify-content:center !important;
+  align-items:center !important;
+  gap:0 !important;
+}
+
+/* Closed envelope: centred, wide stationery proportions.
+   Do not shift the envelope down the page. */
+.envelope-scene{
+  width:min(86vw,560px) !important;
+  height:auto !important;
+  aspect-ratio:1.6 / 1 !important;
+  max-height:none !important;
+  margin:0 !important;
+  transform:none !important;
+  filter:drop-shadow(0 19px 20px rgba(60,12,21,.16)) !important;
+}
+
+/* The preview card is intentionally compact and photo-led,
+   matching the approved desktop reference. */
+.envelope-card-preview{
+  left:5% !important;
+  right:5% !important;
+  top:0 !important;
+  height:60svh !important;
+  padding:18px 22px 20px !important;
+  justify-content:flex-start !important;
+  gap:0 !important;
+  background:linear-gradient(145deg,#fffaf3,#f7f1e8) !important;
+  overflow:hidden !important;
+  opacity:0 !important;
+  visibility:hidden !important;
+  transform:translateY(10%) !important;
+  box-shadow:0 12px 24px rgba(60,12,21,.14) !important;
+}
+
+.preview-wedding-heading{
+  flex:none !important;
+  margin:0 0 10px !important;
+  color:#a99763 !important;
+  font:clamp(38px,6vw,54px)/1.05 var(--script) !important;
+  white-space:nowrap !important;
+}
+
+.preview-couple-photo{
+  display:block !important;
+  flex:none !important;
+  width:100% !important;
+  max-width:420px !important;
+  height:auto !important;
+  max-height:24svh !important;
+  aspect-ratio:1.5 / 1 !important;
+  object-fit:cover !important;
+  object-position:center !important;
+  margin:0 auto 10px !important;
+}
+
+.preview-couple-names{
+  flex:none !important;
+  display:flex !important;
+  align-items:baseline !important;
+  justify-content:center !important;
+  gap:13px !important;
+  margin:0 auto 9px !important;
+  color:#55131e !important;
+  font:clamp(42px,7vw,58px)/1.02 var(--script) !important;
+  white-space:nowrap !important;
+}
+
+.preview-name-amp{
+  color:var(--gold) !important;
+  font-size:.9em !important;
+}
+
+.preview-date-row{
+  flex:none !important;
+  display:grid !important;
+  grid-template-columns:1fr 1fr 1fr !important;
+  align-items:center !important;
+  width:min(100%,310px) !important;
+  margin:0 auto 10px !important;
+  color:var(--gold) !important;
+  font:500 19px/1 var(--serif) !important;
+}
+
+.preview-date-row strong{
+  border-left:1px solid rgba(184,148,69,.65) !important;
+  border-right:1px solid rgba(184,148,69,.65) !important;
+  font:600 21px/1 var(--serif) !important;
+}
+
+.preview-location{
+  flex:none !important;
+  max-width:390px !important;
+  margin:0 auto !important;
+  color:#51494a !important;
+  font:italic clamp(13px,2.1vw,17px)/1.4 var(--serif) !important;
+  letter-spacing:.02em !important;
+}
+
+/* Opened card rises out of the same stationary envelope. */
+.envelope-scene.is-open .envelope-card-preview{
+  opacity:1 !important;
+  visibility:visible !important;
+  transform:translateY(-70%) !important;
+  transition:
+    transform 1.15s cubic-bezier(.2,.75,.2,1) .16s,
+    opacity .3s ease .16s,
+    visibility 0s !important;
+}
+
+/* Restore the burgundy wax seal with its gold double rim. */
+.envelope-seal{
+  width:42px !important;
+  height:42px !important;
+  border:1px solid #d6b66c !important;
+  background:
+    radial-gradient(circle at 32% 25%,#b54b5a 0%,#922d3e 42%,#6d1929 76%,#53101d 100%) !important;
+  color:#f8e9cf !important;
+  font:italic 12px var(--serif) !important;
+  letter-spacing:-.04em !important;
+  box-shadow:
+    inset 0 0 0 2px rgba(245,218,157,.22),
+    0 0 0 2px rgba(184,148,69,.48),
+    0 4px 12px rgba(60,12,21,.2) !important;
+}
+.envelope-seal::before{
+  content:"" !important;
+  position:absolute !important;
+  inset:5px !important;
+  border:1px solid rgba(245,218,157,.75) !important;
+  border-radius:50% !important;
+  pointer-events:none !important;
+}
+.envelope-seal span{
+  color:#e7c77e !important;
+}
+
+/* Keep the prompt below the envelope as in the reference. */
+.envelope-prompt{
+  position:relative !important;
+  left:auto !important;
+  right:auto !important;
+  bottom:auto !important;
+  margin-top:18px !important;
+  z-index:8 !important;
+}
+.envelope-prompt span{
+  font-size:8px !important;
+  letter-spacing:.26em !important;
+}
+.envelope-prompt strong{
+  font-size:22px !important;
+}
+.envelope-scroll-prompt{
+  bottom:3.5% !important;
+}
+
+/* Mobile: same wide envelope, compact letter and readable photo.
+   These rules do not alter any other page section. */
+@media(max-width:600px){
+  .envelope-intro{
+    padding:0 0 2svh !important;
+  }
+
+  .envelope-scene{
+    width:88vw !important;
+    height:auto !important;
+    aspect-ratio:1.52 / 1 !important;
+    max-height:none !important;
+    margin:0 !important;
+    transform:none !important;
+  }
+
+  .envelope-card-preview{
+    left:4% !important;
+    right:4% !important;
+    height:60svh !important;
+    padding:15px 13px 15px !important;
+  }
+
+  .preview-wedding-heading{
+    font-size:clamp(35px,9vw,47px) !important;
+    line-height:1.05 !important;
+    margin:0 0 8px !important;
+  }
+
+  .preview-couple-photo{
+    width:100% !important;
+    max-width:310px !important;
+    height:auto !important;
+    max-height:20svh !important;
+    aspect-ratio:1.5 / 1 !important;
+    margin:0 auto 8px !important;
+  }
+
+  .preview-couple-names{
+    gap:9px !important;
+    font-size:clamp(38px,10vw,49px) !important;
+    line-height:1 !important;
+    margin:0 auto 8px !important;
+  }
+
+  .preview-date-row{
+    width:90% !important;
+    margin:0 auto 8px !important;
+    font-size:17px !important;
+  }
+
+  .preview-date-row strong{
+    font-size:19px !important;
+  }
+
+  .preview-location{
+    max-width:100% !important;
+    font-size:13px !important;
+    line-height:1.3 !important;
+  }
+
+  .envelope-scene.is-open .envelope-card-preview{
+    transform:translateY(-64%) !important;
+  }
+
+  .envelope-seal{
+    width:38px !important;
+    height:38px !important;
+    font-size:11px !important;
+  }
+
+  .envelope-prompt{
+    margin-top:17px !important;
+  }
+
+  .envelope-prompt strong{
+    font-size:22px !important;
+  }
+
+  .envelope-scroll-prompt{
+    bottom:2.5% !important;
+  }
+}
+
+@media(max-height:700px){
+  .envelope-card-preview{
+    height:62svh !important;
+  }
+  .envelope-scene.is-open .envelope-card-preview{
+    transform:translateY(-68%) !important;
+  }
+}
+
+
 </style>
 
 <!-- Entourage invitation: photo-led opening page, live countdown, no curtain or scratch intro. -->
