@@ -4968,6 +4968,30 @@ body:not(.locked) .reveal{
   }
 }
 
+/* MOBILE SPACING TWEAK — move the opened envelope closer to the scroll cue.
+   Desktop layout and the closed-envelope design remain unchanged. */
+@media(max-width:600px){
+  .envelope-scene.slide-down{
+    transform:translateY(19svh) !important;
+  }
+  .envelope-scroll-prompt{
+    bottom:9.5% !important;
+  }
+}
+
+
+
+/* DESKTOP OPENING SPACING — match the lower opened position used on mobile.
+   The closed envelope remains untouched; these rules apply only after tapping. */
+@media (min-width:601px){
+  .envelope-scene.slide-down{
+    transform:translateY(19svh) !important;
+  }
+  .envelope-scroll-prompt{
+    bottom:9.5% !important;
+  }
+}
+
 </style>
 
 <!-- Entourage invitation: photo-led opening page, live countdown, no curtain or scratch intro. -->
