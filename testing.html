@@ -2175,6 +2175,13 @@ a{
   width:auto;
   text-align:center;
 }
+/* Keep the final names in the second column for the wedding party pairs. */
+.entourage-grid.aligned-pairs p:last-child{
+  grid-column:auto;
+  justify-self:stretch;
+  width:100%;
+  text-align:inherit;
+}
 .entourage-grid p{
   margin:0;
   padding:5px 0;
@@ -5250,6 +5257,20 @@ body:not(.locked) .reveal{
   }
 }
 
+/* FINAL PHOTO PROPORTION — match the shorter landscape crop in the reference. */
+.hero-couple-photo{
+  height:323px !important;
+  aspect-ratio:auto !important;
+  object-fit:cover !important;
+  object-position:center center !important;
+}
+@media(max-width:600px){
+  .hero-couple-photo{
+    height:calc((100vw - 32px) / 1.5) !important;
+    max-height:300px;
+  }
+}
+
 </style>
 
 <!-- Entourage invitation: photo-led opening page, live countdown, no curtain or scratch intro. -->
@@ -5283,7 +5304,7 @@ body:not(.locked) .reveal{
   <button class="envelope-scene" id="openEnvelope" type="button" aria-label="Open the wedding invitation">
     <div class="envelope-card-preview" aria-hidden="true">
       <div class="preview-wedding-heading">The Wedding of</div>
-      <img class="preview-couple-photo" src="./happy&nico.jpg" alt="Happy and Nico" onerror="this.style.display='none'">
+      <img class="preview-couple-photo" src="./happy-nico-photo.jpg" alt="Happy and Nico" onerror="this.style.display='none'">
       <div class="preview-couple-names">
         <span class="preview-name-happy">Happy</span>
         <span class="preview-name-amp">&amp;</span>
@@ -5720,14 +5741,14 @@ body:not(.locked) .reveal{
         </div>
       </div>
       <h4 class="entourage-subtitle">Groomsmen</h4>
-      <div class="entourage-grid entourage-names no-name-rules flower-girls-grid">
+      <div class="entourage-grid entourage-names no-name-rules flower-girls-grid aligned-pairs">
         <p>Aldrian Joshua Olario</p>
         <p>Reginald Arliss Deguilmo</p>
         <p>Ronnan Kenneth Deguilmo</p>
         <p>Kenton Maglasang</p>
       </div>
       <h4 class="entourage-subtitle">Bridesmaids</h4>
-      <div class="entourage-grid entourage-names no-name-rules">
+      <div class="entourage-grid entourage-names no-name-rules aligned-pairs">
         <p>Kareen Kaye Alves</p>
         <p>Glan Chola Sipalay</p>
         <p>Sol Claire Maglasang</p>
