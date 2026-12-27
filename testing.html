@@ -4606,15 +4606,18 @@ body:not(.locked) .reveal{
     margin-bottom:8px;
   }
   .preview-couple-photo{
-    width:100%;
-    max-height:23svh;
+    width:min(42vw,170px);
+    max-width:170px;
+    max-height:12svh;
+    height:auto;
     aspect-ratio:1.5 / 1;
-    margin-bottom:9px;
+    object-fit:cover;
+    margin:0 auto 8px;
   }
   .preview-couple-names{
     gap:9px;
     font-size:clamp(37px,10vw,49px);
-    margin-bottom:8px;
+    margin: auto auto 8px;
   }
   .preview-date-row{
     width:90%;
@@ -4665,7 +4668,7 @@ body:not(.locked) .reveal{
   <button class="envelope-scene" id="openEnvelope" type="button" aria-label="Open the wedding invitation">
     <div class="envelope-card-preview" aria-hidden="true">
       <div class="preview-wedding-heading">The Wedding of</div>
-      <img class="preview-couple-photo" src="./happy%26nico.jpg" alt="Happy and Nico">
+      <img class="preview-couple-photo" src="./happy%26nico.jpg" alt="Happy and Nico" onerror="this.style.display='none'">
       <div class="preview-couple-names">
         <span class="preview-name-happy">Happy</span>
         <span class="preview-name-amp">&amp;</span>
