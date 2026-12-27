@@ -4253,7 +4253,7 @@ body:not(.locked) .reveal{
   transform:translate(-50%,-50%) scale(.75);
 }
 .envelope-scene.is-open .envelope-card-preview{
-  transform:translateY(-43%);
+  transform:translateY(-60%);
   transition-delay:.2s;
 }
 .envelope-prompt,.envelope-scroll-prompt{
@@ -4327,7 +4327,7 @@ body:not(.locked) .reveal{
   .preview-details strong{font-size:7px;margin:3px 0 1px;}
   .envelope-seal{width:36px;height:36px;font-size:11px;}
   .envelope-scene.is-open .envelope-card-preview{
-    transform:translateY(-43%);
+    transform:translateY(-60%);
   }
   .envelope-prompt{bottom:7%;}
   .envelope-scroll-prompt{bottom:2.5%;}
@@ -5052,7 +5052,7 @@ body:not(.locked) .reveal{
     visibility 0s linear 1.12s !important;
 }
 .envelope-scene.letter-revealed .envelope-card-preview{
-  transform:translateY(-35%) !important;
+  transform:translateY(-60%) !important;
   opacity:1 !important;
   visibility:visible !important;
   transition:
@@ -5070,12 +5070,176 @@ body:not(.locked) .reveal{
 @media(max-width:600px){
   .envelope-card-preview{transform:translateY(0) !important;}
   .envelope-scene.letter-revealed .envelope-card-preview{
-    transform:translateY(-35%) !important;
+    transform:translateY(-60%) !important;
   }
 }
 @media(max-height:700px){
   .envelope-scene.letter-revealed .envelope-card-preview{
-    transform:translateY(-35%) !important;
+    transform:translateY(-60%) !important;
+  }
+}
+
+
+
+/* FINAL VISIBILITY FIX — raise the letter far enough that the names, date,
+   and venue sit clearly above the envelope's V-shaped front on all screens. */
+.envelope-scene.letter-revealed .envelope-card-preview{
+  transform:translateY(-76%) !important;
+}
+@media(max-width:600px){
+  .envelope-scene.letter-revealed .envelope-card-preview{
+    transform:translateY(-76%) !important;
+  }
+}
+@media(max-height:700px){
+  .envelope-scene.letter-revealed .envelope-card-preview{
+    transform:translateY(-76%) !important;
+  }
+}
+
+
+/* =========================================================
+   ENVELOPE MOTION REFINEMENT — letter starts inside the pocket
+   and rises a shorter distance; envelope settles lower.
+========================================================= */
+.envelope-scene.slide-down{
+  transform:translateY(23.5svh) !important;
+}
+
+/* Keep the card tucked into the envelope before it is revealed.
+   Its starting position is within the pocket, not below the envelope. */
+.envelope-card-preview{
+  top:18% !important;
+  z-index:3 !important;
+  opacity:0 !important;
+  visibility:hidden !important;
+  transform:translateY(0) !important;
+  transition:
+    transform 1.05s cubic-bezier(.2,.75,.2,1) .12s,
+    opacity .38s ease .12s,
+    visibility 0s linear 1.05s !important;
+}
+
+.envelope-scene.letter-revealed .envelope-card-preview{
+  top:18% !important;
+  transform:translateY(-55%) !important;
+  opacity:1 !important;
+  visibility:visible !important;
+  transition:
+    transform 1.05s cubic-bezier(.2,.75,.2,1) .12s,
+    opacity .38s ease .12s,
+    visibility 0s !important;
+}
+
+@media(max-width:600px){
+  .envelope-scene.slide-down{
+    transform:translateY(23.5svh) !important;
+  }
+  .envelope-card-preview{
+    top:20% !important;
+    transform:translateY(0) !important;
+  }
+  .envelope-scene.letter-revealed .envelope-card-preview{
+    top:20% !important;
+    transform:translateY(-53%) !important;
+  }
+}
+
+@media(max-height:700px){
+  .envelope-scene.letter-revealed .envelope-card-preview{
+    transform:translateY(-53%) !important;
+  }
+}
+
+
+
+/* FINAL REVEAL POSITION — lift the invitation just enough for all details
+   to clear the envelope's front fold on desktop and mobile. */
+.envelope-scene.letter-revealed .envelope-card-preview{
+  transform:translateY(-80%) !important;
+}
+@media(max-width:600px){
+  .envelope-scene.letter-revealed .envelope-card-preview{
+    transform:translateY(-80%) !important;
+  }
+}
+@media(max-height:700px){
+  .envelope-scene.letter-revealed .envelope-card-preview{
+    transform:translateY(-80%) !important;
+  }
+}
+
+
+/* =========================================================
+   FINAL LETTER POSITION FIX
+   Keep the full letter inside the envelope's footprint:
+   its bottom edge is aligned with the envelope bottom, so
+   nothing can peek out underneath. On opening, it rises a
+   short distance from inside the pocket.
+========================================================= */
+.envelope-card-preview{
+  top:calc(100% - 60svh) !important;
+  height:60svh !important;
+  transform:translateY(0) !important;
+  opacity:0 !important;
+  visibility:hidden !important;
+  z-index:3 !important;
+  overflow:hidden !important;
+  transition:
+    transform 1.05s cubic-bezier(.2,.75,.2,1) .12s,
+    opacity .35s ease .12s,
+    visibility 0s linear 1.05s !important;
+}
+.envelope-scene.letter-revealed .envelope-card-preview{
+  top:calc(100% - 60svh) !important;
+  transform:translateY(-28%) !important;
+  opacity:1 !important;
+  visibility:visible !important;
+  transition:
+    transform 1.05s cubic-bezier(.2,.75,.2,1) .12s,
+    opacity .35s ease .12s,
+    visibility 0s !important;
+}
+
+/* Keep the letter behind the envelope pocket so the pocket
+   naturally masks its lower edge while it emerges. */
+.envelope-back{z-index:1 !important;}
+.envelope-card-preview{z-index:3 !important;}
+.envelope-pocket-left,
+.envelope-pocket-right{z-index:4 !important;}
+.envelope-pocket-front{z-index:5 !important;}
+.envelope-flap{z-index:6 !important;}
+.envelope-scene.flap-open .envelope-flap{z-index:2 !important;}
+.envelope-seal{z-index:7 !important;}
+
+@media(max-width:600px){
+  .envelope-card-preview{
+    top:calc(100% - 60svh) !important;
+    height:60svh !important;
+    transform:translateY(0) !important;
+  }
+  .envelope-scene.letter-revealed .envelope-card-preview{
+    top:calc(100% - 60svh) !important;
+    transform:translateY(-28%) !important;
+  }
+}
+
+
+
+/* RED-LINE ALIGNMENT FIX — override the final active card position.
+   Raise the letter approximately 140px so its top edge reaches the
+   user's marked line, without moving the envelope or its pockets. */
+.envelope-scene.letter-revealed .envelope-card-preview{
+  transform:translateY(-46%) !important;
+}
+@media(max-width:600px){
+  .envelope-scene.letter-revealed .envelope-card-preview{
+    transform:translateY(-46%) !important;
+  }
+}
+@media(max-height:700px){
+  .envelope-scene.letter-revealed .envelope-card-preview{
+    transform:translateY(-46%) !important;
   }
 }
 
@@ -5112,7 +5276,7 @@ body:not(.locked) .reveal{
   <button class="envelope-scene" id="openEnvelope" type="button" aria-label="Open the wedding invitation">
     <div class="envelope-card-preview" aria-hidden="true">
       <div class="preview-wedding-heading">The Wedding of</div>
-      <img class="preview-couple-photo" src="./happy%26nico.jpg" alt="Happy and Nico" onerror="this.style.display='none'">
+      <img class="preview-couple-photo" src="./happy-nico-photo.jpg" alt="Happy and Nico" onerror="this.style.display='none'">
       <div class="preview-couple-names">
         <span class="preview-name-happy">Happy</span>
         <span class="preview-name-amp">&amp;</span>
